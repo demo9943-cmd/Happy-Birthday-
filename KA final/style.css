@@ -1,0 +1,924 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffdde1 0%,
+            #ee9ca7 100%
+        );
+
+    min-height: 100vh;
+
+    color: #4a4a4a;
+
+    overflow-x: hidden;
+
+    position: relative;
+
+    padding: 40px 20px;
+}
+
+
+/* =========================================
+   FLOATING HEART CONTAINER
+========================================= */
+
+#hearts-container {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   FLOATING HEART
+========================================= */
+
+.heart {
+
+    position: absolute;
+
+    color: #ff4b72;
+
+    font-size: 20px;
+
+    animation:
+        floatUp 6s linear forwards;
+
+    opacity: 0.7;
+
+    pointer-events: none;
+
+    user-select: none;
+}
+
+
+/* =========================================
+   HEART ANIMATION
+========================================= */
+
+@keyframes floatUp {
+
+    0% {
+
+        transform:
+            translateY(100vh)
+            scale(0.5);
+
+        opacity: 0;
+
+    }
+
+    10% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform:
+            translateY(-10vh)
+            scale(1.2);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+
+    width: 100%;
+
+    max-width: 720px;
+
+    margin: 0 auto;
+
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+
+    text-align: center;
+
+    background:
+        rgba(255, 255, 255, 0.45);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    padding: 35px 25px;
+
+    border-radius: 25px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.7);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================================
+   BADGE
+========================================= */
+
+.badge {
+
+    display: inline-block;
+
+    background: #ffffff;
+
+    color: #ff4b72;
+
+    padding: 7px 18px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    border-radius: 30px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.title {
+
+    font-family:
+        'Dancing Script',
+        cursive;
+
+    font-size: 3.2rem;
+
+    color: #2c2c2c;
+
+    line-height: 1.2;
+
+}
+
+
+.highlight {
+
+    color: #ff4b72;
+
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.subtitle {
+
+    margin-top: 12px;
+
+    font-size: 1rem;
+
+    color: #666;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   GENERIC CARD
+========================================= */
+
+.card {
+
+    background: #ffffff;
+
+    border-radius: 25px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 15px 35px
+        rgba(0, 0, 0, 0.08);
+
+    text-align: center;
+}
+
+
+/* =========================================
+   PHOTO CARD
+========================================= */
+
+.photo-card {
+
+    width: 100%;
+
+}
+
+
+/* =========================================
+   IMAGE WRAPPER
+   720 x 1280 portrait ratio
+========================================= */
+
+.photo-card .image-wrapper {
+
+    width: 100%;
+
+    /*
+       720 / 1280 = 0.5625
+       This keeps the portrait ratio.
+    */
+
+    aspect-ratio: 720 / 1280;
+
+    max-height: 1280px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    margin-bottom: 18px;
+
+    background: #f8dce2;
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.photo-card img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition:
+        transform 0.5s ease;
+}
+
+
+/* =========================================
+   IMAGE HOVER
+========================================= */
+
+.photo-card img:hover {
+
+    transform: scale(1.03);
+
+}
+
+
+/* =========================================
+   CAPTION
+========================================= */
+
+.caption {
+
+    font-style: italic;
+
+    color: #777;
+
+    font-size: 0.95rem;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   SURPRISE CARD
+========================================= */
+
+.surprise-card h2 {
+
+    font-size: 1.6rem;
+
+    margin-bottom: 10px;
+
+    color: #333;
+
+}
+
+
+.surprise-card > p {
+
+    color: #666;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   SURPRISE BUTTON
+========================================= */
+
+#surprise-btn {
+
+    margin-top: 18px;
+
+    background: #ff4b72;
+
+    color: #ffffff;
+
+    border: none;
+
+    padding: 13px 28px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.2s ease,
+        box-shadow 0.3s ease;
+
+    box-shadow:
+        0 5px 15px
+        rgba(255, 75, 114, 0.4);
+}
+
+
+#surprise-btn:hover {
+
+    background: #e03a5f;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(255, 75, 114, 0.5);
+}
+
+
+#surprise-btn:active {
+
+    transform: scale(0.96);
+
+}
+
+
+/* =========================================
+   HIDDEN LETTER
+========================================= */
+
+.hidden-letter {
+
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 22px;
+
+    background: #fff0f3;
+
+    border-radius: 15px;
+
+    border-left:
+        4px solid #ff4b72;
+
+    text-align: left;
+
+}
+
+
+/* =========================================
+   LETTER TITLE
+========================================= */
+
+.hidden-letter h3 {
+
+    font-family:
+        'Dancing Script',
+        cursive;
+
+    font-size: 1.9rem;
+
+    color: #ff4b72;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* =========================================
+   LETTER TEXT
+========================================= */
+
+.hidden-letter p {
+
+    line-height: 1.7;
+
+    color: #555;
+
+}
+
+
+/* =========================================
+   SIGNATURE
+========================================= */
+
+.hidden-letter .signature {
+
+    margin-top: 18px;
+
+    font-weight: 600;
+
+    color: #444;
+
+}
+
+
+/* =========================================
+   LETTER ANIMATION
+========================================= */
+
+.hidden-letter.show {
+
+    display: block;
+
+    animation:
+        fadeIn 0.8s ease forwards;
+
+}
+
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   MEMORIES SECTION
+========================================= */
+
+.memories {
+
+    width: 100%;
+
+}
+
+
+.memories h2 {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    font-size: 1.6rem;
+
+    color: #333;
+
+}
+
+
+/* =========================================
+   MEMORY GRID
+========================================= */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(180px, 1fr)
+        );
+
+    gap: 15px;
+
+}
+
+
+/* =========================================
+   MEMORY BOX
+========================================= */
+
+.memory-box {
+
+    background: #ffffff;
+
+    padding: 22px 18px;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0, 0, 0, 0.05);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+.memory-box:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* =========================================
+   MEMORY ICON
+========================================= */
+
+.memory-box .icon {
+
+    font-size: 2rem;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* =========================================
+   MEMORY TITLE
+========================================= */
+
+.memory-box h4 {
+
+    font-size: 1rem;
+
+    color: #333;
+
+    margin-bottom: 7px;
+
+}
+
+
+/* =========================================
+   MEMORY TEXT
+========================================= */
+
+.memory-box p {
+
+    font-size: 0.85rem;
+
+    color: #666;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+
+    text-align: center;
+
+    padding: 10px 0 20px;
+
+    color: #ffffff;
+
+    font-size: 0.9rem;
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    body {
+
+        padding:
+            25px 15px;
+
+    }
+
+
+    .container {
+
+        max-width: 100%;
+
+        gap: 22px;
+
+    }
+
+
+    .hero {
+
+        padding:
+            28px 18px;
+
+    }
+
+
+    .title {
+
+        font-size: 2.7rem;
+
+    }
+
+
+    .card {
+
+        padding: 20px;
+
+        border-radius: 20px;
+
+    }
+
+
+    .photo-card .image-wrapper {
+
+        border-radius: 15px;
+
+    }
+
+
+    .grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    body {
+
+        padding:
+            15px 10px;
+
+    }
+
+
+    .container {
+
+        gap: 18px;
+
+    }
+
+
+    .hero {
+
+        padding:
+            25px 15px;
+
+        border-radius: 18px;
+
+    }
+
+
+    .badge {
+
+        font-size: 0.75rem;
+
+        padding:
+            6px 14px;
+
+    }
+
+
+    .title {
+
+        font-size: 2.25rem;
+
+    }
+
+
+    .subtitle {
+
+        font-size: 0.88rem;
+
+    }
+
+
+    .card {
+
+        padding: 15px;
+
+        border-radius: 18px;
+
+    }
+
+
+    /*
+       Mobile image remains
+       720:1280 portrait ratio.
+    */
+
+    .photo-card .image-wrapper {
+
+        aspect-ratio: 720 / 1280;
+
+        border-radius: 12px;
+
+    }
+
+
+    .caption {
+
+        font-size: 0.85rem;
+
+    }
+
+
+    .surprise-card h2 {
+
+        font-size: 1.3rem;
+
+    }
+
+
+    .surprise-card > p {
+
+        font-size: 0.85rem;
+
+    }
+
+
+    #surprise-btn {
+
+        width: 100%;
+
+        padding:
+            13px 15px;
+
+        font-size: 0.9rem;
+
+    }
+
+
+    .hidden-letter {
+
+        padding: 17px;
+
+    }
+
+
+    .hidden-letter h3 {
+
+        font-size: 1.6rem;
+
+    }
+
+
+    .hidden-letter p {
+
+        font-size: 0.85rem;
+
+        line-height: 1.7;
+
+    }
+
+
+    .memories h2 {
+
+        font-size: 1.3rem;
+
+    }
+
+
+    .grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .memory-box {
+
+        padding: 20px 15px;
+
+    }
+
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 350px) {
+
+    .title {
+
+        font-size: 2rem;
+
+    }
+
+
+    .hero {
+
+        padding:
+            20px 12px;
+
+    }
+
+
+    .card {
+
+        padding: 12px;
+
+    }
+
+}
